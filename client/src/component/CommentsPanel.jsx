@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { fetchComments, addComment, replyComment, deleteComment } from "../api/api";
 
-const CommentsPanel = ({ videoId }) => {
+const CommentsPanel = ({ videoId, userAccessToken }) => {
   const [comments, setComments] = useState([]);
   const [error, setError] = useState("");
   const [newComment, setNewComment] = useState("");
@@ -21,7 +21,7 @@ const CommentsPanel = ({ videoId }) => {
   const handleAddComment = async () => {
     if (!newComment.trim()) return;
     try {
-      await addComment({ videoId, text: newComment });
+      await addComment({ videoId, text: newComment, accessToken: userAccessToken });
       setNewComment("");
       loadComments();
     } catch {
@@ -29,27 +29,26 @@ const CommentsPanel = ({ videoId }) => {
     }
   };
 
-const handleReply = async (commentId) => {
-  if (!replyText[commentId]?.trim()) return;
-  try {
-    await replyComment({ 
-      commentId, 
-      text: replyText[commentId], 
-      accessToken: userAccessToken 
-    });
-    setReplyText((prev) => ({ ...prev, [commentId]: "" }));
-    setReplyingTo(null);
-    loadComments();
-  } catch(err) {
-    console.log(err)
-    setError("Failed to reply");
-  }
-};
-
+  const handleReply = async (commentId) => {
+    if (!replyText[commentId]?.trim()) return;
+    try {
+      await replyComment({
+        commentId,
+        text: replyText[commentId],
+        accessToken: userAccessToken,
+      });
+      setReplyText((prev) => ({ ...prev, [commentId]: "" }));
+      setReplyingTo(null);
+      loadComments();
+    } catch (err) {
+      console.log(err);
+      setError("Failed to reply");
+    }
+  };
 
   const handleDelete = async (commentId) => {
     try {
-      await deleteComment(commentId);
+      await deleteComment(commentId, userAccessToken);
       loadComments();
     } catch {
       setError("Failed to delete comment");
