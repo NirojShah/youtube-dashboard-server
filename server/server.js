@@ -7,6 +7,7 @@ import videoRoutes from "./controller/videoController.js";
 import commentRoutes from "./controller/commentController.js";
 import noteRoutes from "./controller/noteController.js";
 import logRoutes from "./controller/logController.js";
+import router from "./route.js/auth.js";
 
 dotenv.config();
 const app = express();
@@ -25,6 +26,7 @@ app.use("/api/video", videoRoutes);
 app.use("/api/comments", commentRoutes);
 app.use("/api/notes", noteRoutes);
 app.use("/api/logs", logRoutes);
+app.use("/auth",router)
 
 app.get("/", (req, res) => {
   res.send("YouTube Dashboard API is running...");
