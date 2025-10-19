@@ -17,9 +17,8 @@ router.post("/", async (req, res) => {
 
 // Reply to a comment
 router.post("/reply", async (req, res) => {
-  const { commentId, text, accessToken } = req.body;
-
-  console.log({commentId,text,accessToken})
+  const { commentId, text } = req.body;
+  const accessToken = process.env.AccessToken
   try {
     await Log.create({ event: "REPLY_COMMENT", action: "POST", details: { commentId, text } });
     const response = await axios.post(
